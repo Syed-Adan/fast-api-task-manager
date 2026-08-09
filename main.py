@@ -56,3 +56,9 @@ def create_task(task: Task):
     tasks.append(new_task)
 
     return new_task
+
+@app.get("/tasks/{id}")
+def get_task(id: int):
+    for task in tasks:
+        if task["id"] == id:
+            return task
