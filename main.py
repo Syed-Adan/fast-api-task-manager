@@ -1,5 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+
 
 # Temporary in-memory database
 tasks = [
@@ -62,3 +63,21 @@ def get_task(id: int):
     for task in tasks:
         if task["id"] == id:
             return task
+    raise HTTPException(status_code=404, detail="Task not found")
+
+@app.put("/tasks/{id}")
+def update_task(id: int, updated_task: Task):
+    for task in tasks:
+        if task["id"]==id:
+            task["title"] = updated_task.title
+            task["completed"]=updated_task.completed
+            return task
+    raise HTTPException(status_code=404, detail="Task not found")
+
+@app.delete("/tasks/{id}")
+def delete_task(id:int):
+    for task in tasks:
+        if task["id"]==id:
+            tasks.remove(task)
+            return{"message": "Task deleted"}
+    raise HTTPException(status_code=404, detail="Task not found")
